@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>INKWELL — Stories Worth Sharing</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo" onclick="showHome()">INK<span>WELL.</span></div>
+
+    <div class="nav-actions">
+        <button class="nav-link" onclick="showHome()">Explore</button>
+        <button class="nav-link" id="loginNav" onclick="openAuth('login')">Sign in</button>
+        <button class="primary-btn" id="writeNav" onclick="startWriting()">Start writing</button>
+        <button class="nav-link" id="logoutNav" onclick="logout()" style="display:none">Logout</button>
+    </div>
+</nav>
+
+<section id="homeView">
+
+    <header class="hero">
+        <div class="hero-content">
+
+            <div class="eyebrow">A space for thoughtful voices</div>
+
+            <h1>Stories that<br>make you <span>think.</span></h1>
+
+            <p>
+                Discover fresh perspectives, share your experiences,
+                and connect with people through the power of words.
+                Your next favourite story starts here.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="scrollToPosts()">Explore stories →</button>
+                <button class="secondary-btn" onclick="startWriting()">Write a story</button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="main" id="postsSection">
+
+        <div class="section-header">
+            <h2>Latest stories</h2>
+            <span class="post-count" id="postCount">Loading stories...</span>
+        </div>
+
+        <div class="posts-grid" id="postsGrid">
+            <div class="empty-state">
+                <h3>Loading stories...</h3>
+            </div>
+        </div>
+
+    </main>
+</section>
+
+<main class="main" id="detailView">
+
+    <div class="article">
+
+        <button class="back-btn" onclick="showHome()">← Back to stories</button>
+
+        <div class="eyebrow">Featured story</div>
+
+        <h1 class="article-title" id="detailTitle"></h1>
+
+        <div class="article-meta" id="detailMeta"></div>
+
+        <div class="article-content" id="detailContent"></div>
+
+        <div class="article-actions" id="articleActions"></div>
+
+        <section class="comments-section">
+
+            <h2>Conversation</h2>
+
+            <div class="comment-form">
+                <textarea id="commentInput" placeholder="Share your thoughts..."></textarea>
+                <button class="primary-btn" onclick="addComment()">Post comment</button>
+            </div>
+
+            <div id="commentsList" style="margin-top:25px"></div>
+
+        </section>
+
+    </div>
+</main>
+
+<main class="main" id="editorView">
+
+    <button class="back-btn" onclick="showHome()">← Back to stories</button>
+
+    <h2 id="editorHeading">Create your story</h2>
+
+    <form id="postForm">
+
+        <div class="form-group">
+            <label>Story title</label>
+            <input type="text" id="postTitle"
+                   placeholder="Give your story a compelling title"
+                   maxlength="200" required>
+        </div>
+
+        <div class="form-group">
+            <label>Your story</label>
+            <textarea id="postContent"
+                      placeholder="Start writing your thoughts here..."
+                      required></textarea>
+        </div>
+
+        <div class="editor-actions">
+            <button type="submit" class="primary-btn" id="publishBtn">Publish story</button>
+            <button type="button" class="secondary-btn" onclick="showHome()">Cancel</button>
+        </div>
+
+    </form>
+</main>
+
+<div class="modal-overlay" id="authModal">
+
+    <div class="modal">
+
+        <button class="modal-close" onclick="closeAuth()">×</button>
+
+        <h2 id="authHeading">Welcome back.</h2>
+
+        <p class="modal-subtitle" id="authSubtitle">
+            Sign in to continue your writing journey.
+        </p>
+
+        <form id="authForm">
+
+            <div class="form-group" id="usernameGroup" style="display:none">
+                <label>Your name</label>
+                <input type="text" id="authUsername" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label>Email address</label>
+                <input type="email" id="authEmail" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="authPassword"
+                       placeholder="Enter your password" minlength="8" required>
+            </div>
+
+            <button type="submit" class="primary-btn full-btn" id="authSubmit">
+                Sign in
+            </button>
+
+        </form>
+
+        <div class="switch-text" id="authSwitch">
+            New to Inkwell?
+            <button type="button" onclick="openAuth('register')">Create an account</button>
+        </div>
+
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="footer">
+    © 2026 INKWELL. Built for stories worth sharing.
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+
+</body>
+</html>
+
